@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나이 계산기</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Pretendard','Noto Sans KR',sans-serif;
+}
+
+body{
+    background:#f5f6f8;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    color:#191f28;
+}
+
+.container{
+    width:100%;
+    max-width:430px;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    border-radius:24px;
+    padding:32px;
+    box-shadow:0 10px 35px rgba(0,0,0,.08);
+}
+
+h1{
+    font-size:30px;
+    font-weight:800;
+    margin-bottom:10px;
+}
+
+.sub{
+    color:#8b95a1;
+    font-size:15px;
+    margin-bottom:28px;
+    line-height:1.5;
+}
+
+label{
+    display:block;
+    font-size:14px;
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+input[type=date]{
+    width:100%;
+    padding:16px;
+    border:1px solid #e5e8eb;
+    border-radius:14px;
+    font-size:16px;
+    outline:none;
+    transition:.2s;
+}
+
+input:focus{
+    border-color:#3182f6;
+    box-shadow:0 0 0 4px rgba(49,130,246,.15);
+}
+
+button{
+    width:100%;
+    margin-top:20px;
+    padding:17px;
+    border:none;
+    border-radius:14px;
+    background:#3182f6;
+    color:white;
+    font-size:17px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s;
+}
+
+button:hover{
+    background:#1b64da;
+}
+
+.result{
+    display:none;
+    margin-top:28px;
+}
+
+.result-card{
+    background:#f9fafb;
+    border-radius:18px;
+    padding:20px;
+    margin-top:15px;
+}
+
+.result-title{
+    color:#8b95a1;
+    font-size:14px;
+}
+
+.result-age{
+    margin-top:8px;
+    font-size:32px;
+    font-weight:800;
+    color:#191f28;
+}
+
+.footer{
+    text-align:center;
+    margin-top:18px;
+    color:#8b95a1;
+    font-size:13px;
+}
+
+.today{
+    margin-top:10px;
+    font-size:14px;
+    color:#6b7684;
+}
+
+@media(max-width:500px){
+    .card{
+        padding:24px;
+        border-radius:20px;
+    }
+
+    h1{
+        font-size:26px;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1>나이 계산기</h1>
+
+<div class="sub">
+생년월일을 입력하면<br>
+만 나이와 한국 나이를 계산해드립니다.
+</div>
+
+<label>생년월일</label>
+
+<input type="date" id="birth">
+
+<button onclick="calculateAge()">
+나이 계산하기
+</button>
+
+<div class="result" id="result">
+
+<div class="result-card">
+<div class="result-title">만 나이</div>
+<div class="result-age" id="internationalAge"></div>
+</div>
+
+<div class="result-card">
+<div class="result-title">한국 나이</div>
+<div class="result-age" id="koreanAge"></div>
+</div>
+
+<div class="today" id="detail"></div>
+
+</div>
+
+</div>
+
+<div class="footer">
+Made with ❤️
+</div>
+
+</div>
+
+<script>
+
+const birthInput = document.getElementById("birth");
+
+birthInput.addEventListener("keydown",function(e){
+    if(e.key==="Enter"){
+        calculateAge();
+    }
+});
+
+function calculateAge(){
+
+    if(!birthInput.value){
+        alert("생년월일을 입력해주세요.");
+        return;
+    }
+
+    const birth = new Date(birthInput.value);
+
+    const today = new Date();
+
+    let age = today.getFullYear() - birth.getFullYear();
+
+    const month = today.getMonth() - birth.getMonth();
+
+    if(month < 0 || (month === 0 && today.getDate() < birth.getDate())){
+        age--;
+    }
+
+    // 한국 나이(출생연도 기준)
+    const koreanAge = today.getFullYear() - birth.getFullYear() + 1;
+
+    document.getElementById("internationalAge").innerHTML =
+        age + "<span style='font-size:20px;'> 세</span>";
+
+    document.getElementById("koreanAge").innerHTML =
+        koreanAge + "<span style='font-size:20px;'> 세</span>";
+
+    document.getElementById("detail").innerHTML =
+        "오늘 날짜 : " +
+        today.getFullYear() + "년 " +
+        (today.getMonth()+1) + "월 " +
+        today.getDate() + "일";
+
+    document.getElementById("result").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
